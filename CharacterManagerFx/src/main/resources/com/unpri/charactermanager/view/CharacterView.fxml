@@ -1,0 +1,78 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.unpri.charactermanager.controller.CharacterController"
+            prefWidth="800.0"
+            prefHeight="550.0">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <padding>
+                <Insets top="15" right="20" bottom="15" left="20"/>
+            </padding>
+            <Label text="CHARACTER MANAGER"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblAverageLevel" text="Rata-rata level: 0.0"/>
+        </HBox>
+    </top>
+
+    <left>
+        <VBox spacing="12" prefWidth="250">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <Label text="Tambah Karakter"
+                   style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+            <Label text="Nama Karakter"/>
+            <TextField fx:id="txtName" promptText="Masukkan nama"/>
+
+            <Label text="Tipe Karakter"/>
+            <ComboBox fx:id="cmbType" maxWidth="Infinity"
+                      promptText="Pilih tipe"/>
+
+            <Label text="Level"/>
+            <TextField fx:id="txtLevel" promptText="Masukkan level"/>
+
+            <Button fx:id="btnSave" text="Simpan"
+                    onAction="#handleSave" maxWidth="Infinity"/>
+
+            <Button fx:id="btnReset" text="Reset"
+                    onAction="#handleReset" maxWidth="Infinity"/>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <Label text="Daftar Karakter"
+                   style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+            <ListView fx:id="listCharacters" VBox.vgrow="ALWAYS"/>
+
+            <Button fx:id="btnDelete" text="Hapus Karakter"
+                    onAction="#handleDelete" maxWidth="Infinity"/>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="10" right="20" bottom="10" left="20"/>
+            </padding>
+            <Label fx:id="lblStatus" text="Siap"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
