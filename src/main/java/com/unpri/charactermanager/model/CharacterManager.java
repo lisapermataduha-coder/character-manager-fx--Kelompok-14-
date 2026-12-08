@@ -1,48 +1,72 @@
+
 package com.unpri.charactermanager.model;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 public class CharacterManager {
+
     private final List<Character> characters = new ArrayList<>();
 
-    public void addCharacter(Character character) {
+    // Menambahkan karakter
+    // Mengembalikan false jika nama sudah digunakan
+    public boolean addCharacter(Character character) {
         if (character == null) {
-            throw new IllegalArgumentException("Karakter tidak boleh null.");
+            throw new IllegalArgumentException(
+                "Karakter tidak boleh null."
+            );
         }
-        if (character.getName() == null || character.getName().trim().isEmpty()) {
-            throw new IllegalArgumentException("Nama karakter wajib diisi.");
+
+        if (isNameTaken(character.getName())) {
+            return false;
         }
-        if (character.getType() == null) {
-            throw new IllegalArgumentException("Tipe karakter wajib dipilih.");
-        }
-        if (character.getLevel() < 1) {
-            throw new IllegalArgumentException("Level karakter minimal 1.");
-        }
+
         characters.add(character);
+        return true;
     }
 
+    // Menghapus karakter
     public void removeCharacter(Character character) {
         characters.remove(character);
     }
 
+    // Mengambil salinan daftar karakter
     public List<Character> getAllCharacters() {
-        return Collections.unmodifiableList(characters);
+        return new ArrayList<>(characters);
     }
 
+    // Menghitung total karakter
+    public int getTotalCharacters() {
+        return characters.size();
+    }
+
+    // Memeriksa apakah nama sudah digunakan
+    public boolean isNameTaken(String name) {
+        if (name == null || name.trim().isEmpty()) {
+            return false;
+        }
+
+        for (Character character : characters) {
+            if (character.getName().equalsIgnoreCase(name.trim())) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    // Menghitung rata-rata level
     public double getAverageLevel() {
         if (characters.isEmpty()) {
             return 0.0;
         }
-        int totalLevel = 0;
-        for (Character c : characters) {
-            totalLevel += c.getLevel();
-        }
-        return (double) totalLevel / characters.size();
-    }
 
-    public int getTotalCharacters() {
-        return characters.size();
+        int totalLevel = 0;
+
+        for (Character character : characters) {
+            totalLevel += character.getLevel();
+        }
+
+        return (double) totalLevel / characters.size();
     }
 }

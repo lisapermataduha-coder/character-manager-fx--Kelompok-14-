@@ -1,3 +1,4 @@
+
 package com.unpri.charactermanager.model;
 
 public class Character {
@@ -6,7 +7,29 @@ public class Character {
     private int level;
 
     public Character(String name, CharacterType type, int level) {
-        this.name = name;
+
+        // Validasi nama
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException(
+                "Nama karakter wajib diisi."
+            );
+        }
+
+        // Validasi tipe karakter
+        if (type == null) {
+            throw new IllegalArgumentException(
+                "Tipe karakter wajib dipilih."
+            );
+        }
+
+        // Validasi level
+        if (level < 1 || level > 99) {
+            throw new IllegalArgumentException(
+                "Level harus antara 1 sampai 99."
+            );
+        }
+
+        this.name = name.trim();
         this.type = type;
         this.level = level;
     }
@@ -40,3 +63,4 @@ public class Character {
         return name + " [" + type + " - Lv." + level + "]";
     }
 }
+

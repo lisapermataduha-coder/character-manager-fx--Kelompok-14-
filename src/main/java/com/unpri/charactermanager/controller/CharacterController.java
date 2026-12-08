@@ -1,8 +1,10 @@
+
 package com.unpri.charactermanager.controller;
 
 import com.unpri.charactermanager.model.Character;
 import com.unpri.charactermanager.model.CharacterManager;
 import com.unpri.charactermanager.model.CharacterType;
+
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -44,7 +46,11 @@ public class CharacterController {
 
     @FXML
     public void initialize() {
-        cmbType.setItems(FXCollections.observableArrayList(CharacterType.values()));
+        cmbType.setItems(
+            FXCollections.observableArrayList(CharacterType.values())
+        );
+
+        lblStatus.setText("Siap");
         refreshView();
     }
 
@@ -55,22 +61,46 @@ public class CharacterController {
             CharacterType type = cmbType.getValue();
             String levelText = txtLevel.getText();
 
+            // Validasi level kosong
             if (levelText == null || levelText.trim().isEmpty()) {
                 lblStatus.setText("Error: Level karakter wajib diisi.");
                 return;
             }
 
+            // Validasi angka
             int level = Integer.parseInt(levelText.trim());
-            Character newCharacter = new Character(name, type, level);
-            manager.addCharacter(newCharacter);
 
-            refreshView();
-            clearForm();
-            lblStatus.setText("Berhasil menyimpan karakter: " + newCharacter.getName());
+            // Membuat karakter (validasi nama, tipe, dan level di Model)
+            Character newCharacter = new Character(name, type, level);
+
+           if (!manager.addCharacter(newCharacter)) {
+    lblStatus.setText("Error: Nama karakter sudah digunakan.");
+    return;
+}
+
+    refreshView();
+    clearForm();
+
+            lblStatus.setText(
+                "Berhasil menyimpan karakter: " + newCharacter.getName()
+            );
+
         } catch (NumberFormatException e) {
-            lblStatus.setText("Error: Level harus berupa angka bulat.");
+            lblStatus.setText(
+                "Error: Level harus berupa angka bulat."
+            );
+
         } catch (IllegalArgumentException e) {
-            lblStatus.setText("Error: " + e.getMessage());
+            lblStatus.setText(
+                "Error: " + e.getMessage()
+            );
+
+        } catch (Exception e) {
+            lblStatus.setText(
+                "Terjadi kesalahan: " + e.getMessage()
+            );
+
+            e.printStackTrace();
         }
     }
 
@@ -82,20 +112,36 @@ public class CharacterController {
 
     @FXML
     private void handleDelete() {
-        Character selected = listCharacters.getSelectionModel().getSelectedItem();
+        Character selected =
+            listCharacters.getSelectionModel().getSelectedItem();
+
         if (selected == null) {
-            lblStatus.setText("Pilih karakter dari daftar terlebih dahulu untuk dihapus.");
+            lblStatus.setText(
+                "Pilih karakter dari daftar terlebih dahulu untuk dihapus."
+            );
             return;
         }
 
         manager.removeCharacter(selected);
+
         refreshView();
-        lblStatus.setText("Karakter dihapus: " + selected.getName());
+
+        lblStatus.setText(
+            "Karakter dihapus: " + selected.getName()
+        );
     }
 
     private void refreshView() {
-        listCharacters.setItems(FXCollections.observableArrayList(manager.getAllCharacters()));
-        lblAverageLevel.setText(String.format("Rata-rata level: %.1f", manager.getAverageLevel()));
+        listCharacters.setItems(
+            FXCollections.observableArrayList(manager.getAllCharacters())
+        );
+
+        lblAverageLevel.setText(
+            String.format(
+                "Rata-rata level: %.1f",
+                manager.getAverageLevel()
+            )
+        );
     }
 
     private void clearForm() {
